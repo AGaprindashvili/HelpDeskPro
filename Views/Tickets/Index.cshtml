@@ -1,0 +1,53 @@
+@model IEnumerable<Ticket>
+@{
+    ViewData["Title"] = "Tickets";
+}
+<div class="welcome-row">
+    <div>
+        <h1>Tickets</h1>
+        <p class="muted">Track and manage support requests.</p>
+    </div>
+    <a class="btn btn-primary-soft" asp-action="Create"><i class="fa fa-plus"></i> New ticket</a>
+</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0 table-striped table-bordered hover" id="dt">
+            <thead>
+                <tr>
+                    <th>Ticket</th>
+                    <th>Created by</th>
+                    <th>Assigned to</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model)
+                {
+                    <tr>
+                        <td><b>#@t.Id</b><div class="ticket-title">@t.Title</div></td>
+                        <td>@t.CreatedBy?.FullName</td>
+                        <td>@(t.AssignedTo?.FullName ?? "Unassigned")</td>
+                        <td><span class="priority @t.Priority.ToLower()">@t.Priority</span></td>
+                        <td><span class="status @t.Status.ToLower()">@t.Status</span></td>
+                        <td>@t.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy HH:mm:ss")</td>
+                        <td><a class="icon-link" asp-action="Details" asp-route-id="@t.Id">Details</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        new DataTable('#dt', {
+            pageLength: 10,
+            searching: true,
+            ordering: false,
+            paging: true,
+            info: true
+        });
+    });
+</script>

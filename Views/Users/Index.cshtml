@@ -1,0 +1,204 @@
+﻿@model HelpDeskPro.Controllers.MyAccountViewModel
+@{
+    ViewData["Title"] = "My Account";
+}
+<div class="container-fluid">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="fa fa-info me-2"></i>
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">
+                        <i class="fa fa-user me-2"></i>
+                        Account Information
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <div class="rounded-circle bg-primary bg-opacity-10
+                                    d-inline-flex align-items-center
+                                    justify-content-center mb-3"
+                             style="width:90px;height:90px;">
+                            <i class="fa fa-user text-primary"
+                               style="font-size:45px;"></i>
+                        </div>
+                        <h5 class="mb-1">@Model.FullName</h5>
+                        <small class="text-muted">
+                            @Model.UserName
+                        </small>
+                    </div>
+                    <hr />
+                    <div class="mb-3">
+                        <small class="text-muted d-block mb-1">
+                            Account Status
+                        </small>
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">
+                                Inactive
+                            </span>
+                        }
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted d-block mb-1">
+                            Email Address
+                        </small>
+                        <span>
+                            <i class="fa fa-envelope-o me-1"></i>
+                            @Model.Email
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted d-block mb-1">
+                            Phone Number
+                        </small>
+                        <span>
+                            <i class="fa fa-phone me-1"></i>
+                            @(string.IsNullOrEmpty(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)
+                        </span>
+                    </div>
+                    <div class="mb-2">
+                        <small class="text-muted d-block mb-1">
+                            Account Created
+                        </small>
+                        <span>
+                            <i class="fa fa-calendar me-1"></i>
+                            @Model.CreatedAt.ToString("dd MMMM yyyy HH:mm:ss")
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">
+                        <i class="fa fa-edit me-2"></i>
+                        Edit Personal Information
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-controller="Users" asp-action="Index" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FullName" class="form-label fw-semibold"></label>
+                                <input asp-for="FullName"
+                                       class="form-control"
+                                       placeholder="Enter your full name" />
+                                <span asp-validation-for="FullName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="UserName" class="form-label fw-semibold"></label>
+                                <input asp-for="UserName"
+                                       class="form-control"
+                                       placeholder="Enter username" />
+                                <span asp-validation-for="UserName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Email" class="form-label fw-semibold"></label>
+                                <input asp-for="Email"
+                                       type="email"
+                                       class="form-control"
+                                       placeholder="Enter email address" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="PhoneNumber" class="form-label fw-semibold"></label>
+                                <input asp-for="PhoneNumber"
+                                       class="form-control"
+                                       placeholder="Enter phone number" />
+                                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-save me-1"></i>
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">
+                        <i class="fa fa-key me-2"></i>
+                        Change Password
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    @if (TempData["PasswordSuccess"] != null)
+                    {
+                        <div class="alert alert-success">
+                            <i class="fa fa-info me-2"></i>
+                            @TempData["PasswordSuccess"]
+                        </div>
+                    }
+                    @if (TempData["PasswordError"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            <i class="fa fa-info me-2"></i>
+                            @TempData["PasswordError"]
+                        </div>
+                    }
+                    <form asp-controller="Users" asp-action="ChangePassword" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Current Password
+                            </label>
+                            <input type="password"
+                                   name="CurrentPassword"
+                                   class="form-control"
+                                   autocomplete="current-password"
+                                   required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                New Password
+                            </label>
+                            <input type="password"
+                                   name="NewPassword"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   minlength="6"
+                                   required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Confirm New Password
+                            </label>
+                            <input type="password"
+                                   name="ConfirmPassword"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   minlength="6"
+                                   required />
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fa fa-key me-1"></i>
+                                Change Password
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

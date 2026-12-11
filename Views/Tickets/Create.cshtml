@@ -1,0 +1,70 @@
+@model Ticket
+@{
+    ViewData["Title"] = "Create ticket";
+}
+<div class="form-card">
+    <div class="form-heading">
+        <span class="form-icon"><i class="fa fa-plus"></i></span>
+        <div>
+            <h1>Create a support ticket</h1>
+            <p class="muted">Tell us what you need help with.</p>
+        </div>
+    </div>
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Subject</label>
+            <input asp-for="Title" class="form-control" placeholder="Briefly describe the issue" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control" id="Description" rows="6" placeholder="Include details that will help us resolve your issue..."></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="CategoryId" class="form-label">Category</label>
+                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+                    <option value="">Choose category</option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Priority" class="form-label">Priority</label>
+                <select asp-for="Priority" class="form-select">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                    <option>Critical</option>
+                </select>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="AssignedToUserId" class="form-label">Assigned To</label>
+            <select asp-for="AssignedToUserId" asp-items="ViewBag.Users" class="form-select">
+                <option value="">Select User</option>
+            </select>
+        </div>
+        <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-outline-success" type="submit">Submit ticket</button>
+            <a asp-action="Index" class="btn btn-outline-danger">Cancel</a>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <script src="~/js/tinymce/tinymce.min.js"></script>
+}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        tinymce.init({
+            selector: '#Description',
+            license_key: 'gpl',
+            height: 400,
+            menubar: true,
+            plugins: 'lists link image table code',
+            toolbar: 'undo redo | blocks | bold italic underline | ' +
+                     'alignleft aligncenter alignright | ' +
+                     'bullist numlist | link image table | code'
+        });
+    });
+</script>

@@ -1,0 +1,60 @@
+@model IEnumerable<TicketTask>
+@{
+    ViewData["Title"] = "Tasks";
+}
+<div class="welcome-row">
+    <div>
+        <h1>Task management</h1>
+        <p class="muted">Keep work moving and deadlines visible.</p>
+    </div>
+</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0 table-striped table-bordered hover" id="dt">
+            <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Ticket</th>
+                    <th>Assignee</th>
+                    <th>Due date</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model)
+                {
+                    <tr>
+                        <td><b>@t.Title</b><div class="ticket-title">@t.Description</div></td>
+                        <td><a class="icon-link" asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId">#@t.TicketId</a></td>
+                        <td>@(t.AssignedTo?.FullName ?? "Unassigned")</td>
+                        <td>@(t.DueDate?.ToString("MMM dd, yyyy") ?? "—")</td>
+                        <td><span class="status @t.Status.ToLower()">@t.Status</span></td>
+                        <td>
+                            <form asp-action="SetStatus" method="post" class="d-flex gap-1">
+                                <input type="hidden" name="id" value="@t.Id" />
+                                <select name="status" class="form-select form-select-sm">
+                                    <option>Todo</option>
+                                    <option>InProgress</option>
+                                    <option>Done</option>
+                                </select>
+                                <button class="btn btn-sm btn-outline-primary">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        new DataTable('#dt', {
+            pageLength: 10,
+            searching: true,
+            ordering: false,
+            paging: true,
+            info: true
+        });
+    });
+</script>

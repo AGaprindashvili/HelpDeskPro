@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - HelpDesk Pro</title>
+    <link href="~/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/css/dataTables.dataTables.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="app-shell">
+            <aside class="sidebar">
+                <a class="brand" asp-controller="Dashboard" asp-action="Index"><span class="brand-icon"><i class="fa fa-book"></i></span> HelpDesk<span>Pro</span></a>
+                <div class="nav-caption">WORKSPACE</div>
+                <a class="side-link" asp-controller="Dashboard" asp-action="Index"><i class="fa fa-dashboard"></i> Dashboard</a>
+                <a class="side-link" asp-controller="Tickets" asp-action="Index"><i class="fa fa-server"></i> Tickets</a>
+                <a class="side-link" asp-controller="Tasks" asp-action="Index"><i class="fa fa-gears"></i> Tasks</a>
+                <a class="side-link" asp-controller="Documentation" asp-action="Index"><i class="fa fa-database"></i> Documentation</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="side-link" asp-controller="Administration" asp-action="Index"><i class="fa fa-user"></i> Administration</a>
+                }
+                <div class="sidebar-bottom">
+                    <a asp-controller="Users" asp-action="Index" style="color:#fff;text-decoration:none;">
+                        <div class="profile-chip">
+                            <div class="avatar">
+                                @User.Identity.Name?.Substring(0, 1).ToUpper()
+                            </div>
+                            <div class="profile-meta">
+                                <b>@User.Identity.Name</b><small>Signed in</small>
+                            </div>
+                        </div>
+                    </a>
+                    <form asp-controller="Account" asp-action="Logout" method="post"><button class="side-link logout"><i class="fa fa-arrow-left"></i> Sign out</button></form>
+                </div>
+            </aside>
+            <main class="main-area">
+                <header class="topbar">
+                    <div><span class="eyebrow">SUPPORT CENTER</span><div class="top-title">@ViewData["Title"]</div></div>
+                    <div class="top-actions"><span class="online-dot"></span><span class="small text-secondary">System online</span></div>
+                </header>
+                <section class="page-content">@RenderBody()</section>
+            </main>
+        </div>
+    }
+    else
+    {
+        <main class="auth-wrap">@RenderBody()</main>
+    }
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/jquery-3.7.1.min.js"></script>
+    <script src="~/js/dataTables.min.js"></script>
+    <script src="~/js/signalr.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,82 @@
+﻿@model HelpDeskPro.Controllers.DocumentationViewModel
+@{
+    ViewData["Title"] = "Create Documentation";
+}
+
+<div class="welcome-row">
+    <div>
+        <h1>Create Documentation</h1>
+        <p class="muted">Add a new guide or instruction.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="fa fa-arrow-left"></i> Back
+    </a>
+</div>
+<div class="table-card container-fluid">
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">
+                Documentation Title
+            </label>
+            <input asp-for="Title" class="form-control" placeholder="Enter documentation title" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Category" class="form-label">
+                Category
+            </label>
+            <input asp-for="Category"
+                   class="form-control"
+                   list="categories"
+                   placeholder="Enter or select category" />
+            <datalist id="categories">
+                <option value="Getting Started"></option>
+                <option value="Account Management"></option>
+                <option value="Technical Support"></option>
+                <option value="Troubleshooting"></option>
+                <option value="System Instructions"></option>
+                <option value="Other"></option>
+            </datalist>
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Content" class="form-label">
+                Documentation Content
+            </label>
+            <textarea asp-for="Content"
+                      class="form-control"
+                      rows="15"
+                      id="Description"
+                      placeholder="Write your documentation here..."></textarea>
+            <span asp-validation-for="Content" class="text-danger"></span>
+        </div>
+        <hr />
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+            <button type="submit" class="btn btn-success">
+                Create Documentation
+            </button>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <script src="~/js/tinymce/tinymce.min.js"></script>
+}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        tinymce.init({
+            selector: '#Description',
+            license_key: 'gpl',
+            height: 400,
+            menubar: true,
+            plugins: 'lists link image table code',
+            toolbar: 'undo redo | blocks | bold italic underline | ' +
+                     'alignleft aligncenter alignright | ' +
+                     'bullist numlist | link image table | code'
+        });
+    });
+</script>
